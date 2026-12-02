@@ -19,7 +19,8 @@ plugins {
 val releaseVersion = version.toString()
 
 @Suppress("UNCHECKED_CAST")
-val versionDetails: VersionDetails? = runCatching { (extra["versionDetails"] as Closure<VersionDetails>).invoke() }.getOrNull()
+val versionDetails: VersionDetails? =
+    runCatching { (extra["versionDetails"] as Closure<VersionDetails>).invoke() }.getOrNull()
 
 version = if (versionDetails == null) {
     "$releaseVersion-nogit"
@@ -81,14 +82,14 @@ dependencies {
 
 detekt {
     config.setFrom(project.rootDir.resolve("config/detekt/detekt.yml"))
-    buildUponDefaultConfig = true
-    parallel = true
-    autoCorrect = true
+    buildUponDefaultConfig.set(true)
+    parallel.set(true)
+    autoCorrect.set(true)
 }
 
 yamlang {
-    targetSourceSets = listOf(sourceSets.main.get())
-    inputDir = "lang"
+    targetSourceSets.set(listOf(sourceSets.main.get()))
+    inputDir.set("lang")
 }
 
 tasks {
@@ -101,8 +102,8 @@ tasks {
         archiveFileName.set("${rootProject.name}-${rootProject.version}-unshaded.jar")
     }
     shadowJar {
-        minimizeJar = true
-        archiveClassifier = null
+        minimizeJar.set(true)
+        archiveClassifier.set(null)
         duplicatesStrategy = DuplicatesStrategy.INCLUDE
         mergeServiceFiles()
 
@@ -171,9 +172,7 @@ tasks {
 
             try {
                 downloadUrl.openStream().use { input ->
-                    velocityJar.outputStream().use { output ->
-                        input.copyTo(output)
-                    }
+                    velocityJar.outputStream().use(input::copyTo)
                 }
             } catch (e: Exception) {
                 println("Failed to download Velocity server: ${e.message}")
@@ -211,7 +210,7 @@ tasks {
             if (!velocityJar.exists()) throw GradleException("Velocity server does not exist: ${velocityJar.absolutePath}")
         }
 
-        mainClass = "com.velocitypowered.proxy.Velocity"
+        mainClass.set("com.velocitypowered.proxy.Velocity")
 
         systemProperty("net.kyori.adventure.text.warnWhenLegacyFormattingDetected", true)
         systemProperty("file.encoding", "UTF-8")

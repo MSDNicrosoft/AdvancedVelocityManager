@@ -101,7 +101,6 @@ object EventBroadcast {
     }
 
     private fun sendMessage(message: Component) = task {
-        plugin.server.allPlayers.parallelStream()
-            .forEach { player -> player.sendMessage(message) }
+        plugin.server.allPlayers.forEach { player -> player.sendMessage(message) }
     }
 }

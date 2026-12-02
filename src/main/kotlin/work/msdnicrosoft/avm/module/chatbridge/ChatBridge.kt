@@ -47,9 +47,9 @@ object ChatBridge {
             PassthroughMode.PATTERN -> {
                 val playerMessage = event.message
                 val patterns = config.chatPassthrough.pattern
-                val matched = patterns.contains.any { it in playerMessage } ||
-                    patterns.startswith.any { playerMessage.startsWith(it) } ||
-                    patterns.endswith.any { playerMessage.endsWith(it) }
+                val matched = patterns.contains.any(playerMessage::contains) ||
+                    patterns.startswith.any(playerMessage::startsWith) ||
+                    patterns.endswith.any(playerMessage::endsWith)
                 if (matched) {
                     this.sendMessage(message, serverName)
                 } else {
@@ -72,7 +72,7 @@ object ChatBridge {
             .replace("/", "")
 
         // Check if the executed command is related to private chat
-        if (!MsgCommand.aliases.any { eventCommand.startsWith(it) }) {
+        if (!MsgCommand.aliases.any(eventCommand::startsWith)) {
             return
         }
 

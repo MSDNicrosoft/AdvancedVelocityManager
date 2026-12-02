@@ -91,9 +91,9 @@ object ReconnectHandler {
         activeReconnections.remove(event.player.uniqueId)?.cancel()
 
         return EventTask.withContinuation { continuation ->
-            Reconnection(event, continuation).also {
-                activeReconnections[event.player.uniqueId] = it
-            }.reconnect()
+            Reconnection(event, continuation)
+                .also { activeReconnections[event.player.uniqueId] = it }
+                .reconnect()
         }
     }
 

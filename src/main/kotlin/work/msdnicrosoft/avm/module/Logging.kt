@@ -46,9 +46,7 @@ object Logging {
                 StandardOpenOption.CREATE,
                 StandardOpenOption.APPEND
             ).use { writer ->
-                snapshot.forEach { message ->
-                    writer.appendLine(message)
-                }
+                snapshot.forEach(writer::appendLine)
             }
         } catch (e: Exception) {
             logger.warn("Failed to write log file: {}", e.message)

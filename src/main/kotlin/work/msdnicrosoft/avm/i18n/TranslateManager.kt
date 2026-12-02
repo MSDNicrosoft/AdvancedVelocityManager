@@ -65,7 +65,7 @@ object TranslateManager : MiniMessageTranslator() {
     private fun extractBuiltinLanguageFiles() {
         val jarUrl = classOf<TranslateManager>().protectionDomain.codeSource?.location ?: return
         try {
-            JarFile(jarUrl.path).use { jarFile -> extractFromJar(jarFile) }
+            JarFile(jarUrl.path).use(::extractFromJar)
         } catch (_: Exception) {
         }
     }
@@ -78,7 +78,7 @@ object TranslateManager : MiniMessageTranslator() {
                 if (outPath.exists()) return@forEach
                 outPath.parentFile.mkdirs()
                 jarFile.getInputStream(entry).use { input ->
-                    FileOutputStream(outPath).use { output -> input.copyTo(output) }
+                    FileOutputStream(outPath).use(input::copyTo)
                 }
             }
     }
