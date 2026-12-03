@@ -14,7 +14,8 @@ import com.velocitypowered.api.network.ProtocolVersion
 import com.velocitypowered.proxy.protocol.MinecraftPacket
 import com.velocitypowered.proxy.protocol.ProtocolUtils.Direction
 import com.velocitypowered.proxy.protocol.StateRegistry
-import com.velocitypowered.proxy.protocol.StateRegistry.*
+import com.velocitypowered.proxy.protocol.StateRegistry.PacketMapping
+import com.velocitypowered.proxy.protocol.StateRegistry.PacketRegistry
 import io.netty.util.collection.IntObjectMap
 import it.unimi.dsi.fastutil.objects.Object2IntMap
 import work.msdnicrosoft.avm.util.packet.MinecraftVersion.Companion.toProtocolVersion
@@ -135,7 +136,7 @@ class Packet<P : MinecraftPacket> private constructor(private val packet: Class<
             when (action) {
                 Action.REPLACE -> {
                     val packetId: Int = packetClassToId.object2IntEntrySet()
-                        .find { (clazz, _) -> this.oldPacket.isAssignableFrom(clazz) }
+                        .find { [clazz, _] -> this.oldPacket.isAssignableFrom(clazz) }
                         ?.intValue
                         ?: return@forEach
                     packetIdToSupplier[packetId] = this.packetSupplier
@@ -143,10 +144,10 @@ class Packet<P : MinecraftPacket> private constructor(private val packet: Class<
                 }
 
                 Action.UNREGISTER -> {
-                    packetIdToSupplier.entries.removeIf { (_, supplier) ->
+                    packetIdToSupplier.entries.removeIf { [_, supplier] ->
                         this.packet.isAssignableFrom(supplier.get()::class.java)
                     }
-                    packetClassToId.object2IntEntrySet().removeIf { (clazz, _) ->
+                    packetClassToId.object2IntEntrySet().removeIf { [clazz, _] ->
                         this.packet.isAssignableFrom(clazz)
                     }
                 }

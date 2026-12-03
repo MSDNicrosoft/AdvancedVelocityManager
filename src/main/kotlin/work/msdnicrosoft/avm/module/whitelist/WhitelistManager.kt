@@ -264,7 +264,7 @@ object WhitelistManager {
 
         // Check if the player is in the server whitelist
         val serverList: List<String> = player.serverList
-        return server in serverList || ConfigManager.config.whitelist.serverGroups.any { (group, servers) ->
+        return server in serverList || ConfigManager.config.whitelist.serverGroups.any { [group, servers] ->
             group in serverList && server in servers
         }
     }

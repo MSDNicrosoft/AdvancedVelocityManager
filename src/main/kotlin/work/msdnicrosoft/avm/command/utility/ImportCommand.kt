@@ -8,7 +8,6 @@ import work.msdnicrosoft.avm.util.command.builder.*
 import work.msdnicrosoft.avm.util.command.context.name
 import work.msdnicrosoft.avm.util.command.data.server.Server
 import work.msdnicrosoft.avm.util.component.builder.minimessage.tag.tr
-import kotlin.time.Duration
 import kotlin.time.measureTimedValue
 
 object ImportCommand {
@@ -36,7 +35,7 @@ object ImportCommand {
                     )
 
                     CommandSessionManager.add(sessionId) {
-                        val (success: Boolean, elapsed: Duration) = measureTimedValue {
+                        (val success = value, val duration) = measureTimedValue {
                             PluginName.from(pluginName).import(this, defaultServer.name)
                         }
 
@@ -44,7 +43,7 @@ object ImportCommand {
                             sendTranslatable("avm.command.avm.import.success") {
                                 args {
                                     string("plugin_name", pluginName)
-                                    string("elapsed", elapsed.toString())
+                                    string("elapsed", duration.toString())
                                 }
                             }
                         } else {

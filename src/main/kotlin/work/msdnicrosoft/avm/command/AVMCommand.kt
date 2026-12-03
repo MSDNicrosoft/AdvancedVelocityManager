@@ -13,7 +13,6 @@ import work.msdnicrosoft.avm.util.command.register
 import work.msdnicrosoft.avm.util.command.unregister
 import work.msdnicrosoft.avm.util.component.builder.minimessage.tag.tr
 import work.msdnicrosoft.avm.util.server.task
-import kotlin.time.Duration
 import kotlin.time.measureTimedValue
 
 @RootCommand("avm")
@@ -22,10 +21,10 @@ object AVMCommand {
     val reload = literalCommand("reload") {
         requires { hasPermission("avm.command.reload") }
         executes {
-            val (success: Boolean, elapsed: Duration) = measureTimedValue { plugin.reload() }
+            (val success = value, val duration) = measureTimedValue { plugin.reload() }
             if (success) {
                 sendTranslatable("avm.command.avm.reload.success") {
-                    args { numeric("elapsed", elapsed.inWholeMilliseconds) }
+                    args { numeric("elapsed", duration.inWholeMilliseconds) }
                 }
             } else {
                 sendTranslatable("avm.command.avm.reload.failed")

@@ -95,7 +95,7 @@ object WhitelistCommand {
                             if (player.extra.isNotEmpty()) {
                                 empty()
                                 translatable("avm.whitelist.player.extra.hover")
-                                player.extra.forEach { (k, v) ->
+                                player.extra.forEach { [k, v] ->
                                     text("  $k: $v") styled { color(NamedTextColor.GRAY) }
                                 }
                             }

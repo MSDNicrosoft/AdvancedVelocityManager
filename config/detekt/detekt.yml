@@ -1089,7 +1089,7 @@ ktlint:
   SpacingAroundRangeOperator:
     active: true
   SpacingAroundSquareBrackets:
-    active: true
+    active: false
   SpacingAroundUnaryOperator:
     active: true
   SpacingBetweenDeclarationsWithAnnotations:

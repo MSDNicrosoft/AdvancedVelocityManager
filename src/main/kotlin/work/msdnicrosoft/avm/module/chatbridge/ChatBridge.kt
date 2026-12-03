@@ -46,10 +46,10 @@ object ChatBridge {
 
             PassthroughMode.PATTERN -> {
                 val playerMessage = event.message
-                val patterns = config.chatPassthrough.pattern
-                val matched = patterns.contains.any(playerMessage::contains) ||
-                    patterns.startswith.any(playerMessage::startsWith) ||
-                    patterns.endswith.any(playerMessage::endsWith)
+                val (contains, startswith, endswith) = config.chatPassthrough.pattern
+                val matched = contains.any(playerMessage::contains) ||
+                    startswith.any(playerMessage::startsWith) ||
+                    endswith.any(playerMessage::endsWith)
                 if (matched) {
                     this.sendMessage(message, serverName)
                 } else {

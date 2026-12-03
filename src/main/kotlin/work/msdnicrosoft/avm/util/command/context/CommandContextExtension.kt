@@ -47,7 +47,7 @@ fun CommandContext.buildHelp(commandRoot: Class<*>, checkPermission: Boolean = t
             annotations(CommandNode::class)
         }.map { resolver ->
             resolver.self.getAnnotation(classOf<CommandNode>()) to resolver.get<Command>()!!
-        }.forEach { (commandNode, command) ->
+        }.forEach { [commandNode, command] ->
             if (checkPermission && !command.node.requirement.test(context.source)) return@forEach
 
             val arguments: String = commandNode.arguments.joinToString(" ") { arg ->
