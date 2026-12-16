@@ -18,7 +18,7 @@ kaml = "0.104.0"
 kotlin-serialization = "1.13.0"
 byte-buddy-agent = "1.18.17"
 kavaref = "1.2.0"
-kavaref-extension = "1.1.1"
+kavaref-extension = "1.2.0"
 
 
 [plugins]
